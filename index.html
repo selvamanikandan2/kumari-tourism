@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kumari Smart Tourism Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f0f8f5;
+        }
+        header {
+            background: linear-gradient(green, darkgreen);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background: #222;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: lightgreen;
+        }
+        .container {
+            padding: 20px;
+        }
+        h2 {
+            color: green;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 0 8px #ccc;
+        }
+        button {
+            background: green;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: darkgreen;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌴 Kanniyakumari Smart Tourism Portal</h1>
+    <p>Explore | Travel | Book | Experience</p>
+</header>
+
+<nav>
+    <a href="#places">Places</a>
+    <a href="#travel">Travel Ride</a>
+    <a href="#booking">Hotel Booking</a>
+    <a href="#tribal">Tribal Products</a>
+    <a href="#package">Travel Package</a>
+</nav>
+
+<div class="container">
+
+    <!-- SEARCH -->
+    <h2>🔎 Search Tourist Place</h2>
+    <input type="text" id="searchBox" placeholder="Search place..." onkeyup="searchPlace()">
+
+    <!-- TOURIST PLACES -->
+    <h2 id="places">🌍 Tourist Places</h2>
+    <div id="placeList">
+        <div class="card">Vivekananda Rock Memorial</div>
+        <div class="card">Thiruvalluvar Statue</div>
+        <div class="card">Kanyakumari Beach</div>
+        <div class="card">Sothavilai Beach</div>
+        <div class="card">Sanguthurai Beach</div>
+        <div class="card">Pechiparai Dam</div>
+        <div class="card">Perunchani Dam</div>
+        <div class="card">Mathur Aqueduct</div>
+        <div class="card">Padmanabhapuram Palace</div>
+        <div class="card">Vattakottai Fort</div>
+        <div class="card">Marunthuvazh Malai</div>
+        <div class="card">Keeriparai Hills</div>
+        <div class="card">Mahendragiri Hills</div>
+    </div>
+
+    <!-- TRAVEL RIDE -->
+    <h2 id="travel">🚗 Travel & Ride Services</h2>
+    <div class="card">Local Bus Service</div>
+    <div class="card">Taxi & Cab Booking</div>
+    <div class="card">Bike Rental</div>
+    <div class="card">Car Rental</div>
+    <div class="card">Boat Ride Booking</div>
+    <div class="card">Jeep Safari</div>
+
+    <!-- HOTEL BOOKING -->
+    <h2 id="booking">🏨 Hotel Booking</h2>
+    <div class="card">
+        <form onsubmit="bookHotel(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="date" required>
+            <input type="number" placeholder="No. of Days" id="days" required>
+            <button type="submit">Book Now</button>
+        </form>
+    </div>
+
+    <!-- TRIBAL PRODUCTS -->
+    <h2 id="tribal">🛍 Tribal Products</h2>
+    <div class="card">Organic Honey</div>
+    <div class="card">Handmade Bamboo Basket</div>
+    <div class="card">Traditional Handicrafts</div>
+    <div class="card">Herbal Products</div>
+
+    <!-- TRAVEL PACKAGE CALCULATOR -->
+    <h2 id="package">💰 Travel Package Estimator</h2>
+    <div class="card">
+        <label>Select Days:</label>
+        <select id="packageDays">
+            <option value="1">1 Day - ₹2000</option>
+            <option value="2">2 Days - ₹3500</option>
+            <option value="3">3 Days - ₹5000</option>
+        </select>
+        <button onclick="calculatePackage()">Calculate</button>
+        <p id="result"></p>
+    </div>
+
+</div>
+
+<footer>
+<footer>
+    © 2026 Kanniyakumari Smart Tourism | 
+    Contact: <a href="tel:+916382670932" style="color:lightgreen;">+91 6382670932</a> | 
+    Email: selvamanikandan246@gmail.com
+</footer></footer>
+
+<script>
+function bookHotel(event) {
+    event.preventDefault();
+    var name = document.getElementById("name").value;
+    var days = document.getElementById("days").value;
+    alert("Thank you " + name + "! Your hotel booking for " + days + " day(s) is received.");
+}
+
+function searchPlace() {
+    var input = document.getElementById("searchBox").value.toLowerCase();
+    var cards = document.querySelectorAll("#placeList .card");
+    cards.forEach(function(card) {
+        if (card.textContent.toLowerCase().includes(input)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+function calculatePackage() {
+    var days = document.getElementById("packageDays").value;
+    var price = 0;
+    if(days == 1) price = 2000;
+    if(days == 2) price = 3500;
+    if(days == 3) price = 5000;
+    document.getElementById("result").innerHTML = "Estimated Cost: ₹" + price;
+}
+</script>
+
+</body>
+</html>
+<footer>
+    © 2026 Kanniyakumari Smart Tourism | 
+    Contact: <a href="tel:+916382670932" style="color:lightgreen;">+91 6382670932</a> | 
+    Email: kumaritourism@gmail.com
+</footer>
